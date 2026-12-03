@@ -5,7 +5,7 @@ services:
   # ---------------------------------------------------------------------------
   kafka1:
     image: confluentinc/cp-kafka:8.1.2
-    container_name: kafka1
+    container_name: de-kafka1
     ports:
       - "29092:29092"
     environment:
@@ -44,7 +44,7 @@ services:
   # ---------------------------------------------------------------------------
   kafka2:
     image: confluentinc/cp-kafka:8.1.2
-    container_name: kafka2
+    container_name: de-kafka2
     ports:
       - "29093:29093"
     environment:
@@ -83,7 +83,7 @@ services:
   # ---------------------------------------------------------------------------
   kafka3:
     image: confluentinc/cp-kafka:8.1.2
-    container_name: kafka3
+    container_name: de-kafka3
     ports:
       - "29094:29094"
     environment:
@@ -146,7 +146,7 @@ services:
 
   postgres:
     image: postgres:16
-    container_name: postgres
+    container_name: de-postgres
     # We change from the default 'wal_level=replica' to 'wal_level=logical' to
     # enable logical decoding, which is necessary for Debezium CDC to capture
     # row-level changes. This allows us to stream changes from PostgreSQL to
@@ -191,7 +191,7 @@ services:
   # ---------------------------------------------------------------------------
   kafka-connect:
     image: quay.io/debezium/connect:2.7
-    container_name: kafka-connect
+    container_name: de-kafka-connect
     ports:
       - "8083:8083"
     environment:
@@ -264,7 +264,7 @@ services:
   # ---------------------------------------------------------------------------
   clickhouse:
     image: clickhouse/clickhouse-server:24.3
-    container_name: clickhouse
+    container_name: de-clickhouse
     ports:
       - "8123:8123"
       - "9000:9000"
